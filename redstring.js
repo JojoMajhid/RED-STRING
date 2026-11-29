@@ -1,3 +1,9 @@
+// RA No. 3019 Website
+// OOP concepts demonstrated with JavaScript:
+// OOP Concept, Classes/Objects, Methods, Encapsulation, Inheritance,
+// Polymorphism, Abstraction, Exception Handling, Arrays/Data Handling.
+
+// Classes, Objects, Methods, Encapsulation 
 class TeamMember {
     #name;
     #role;
@@ -109,8 +115,10 @@ class InformationSection extends WebsiteSection {
     render() {
         const section = document.createElement("section");
         section.className = "content-section";
+
         const heading = document.createElement("h2");
         heading.textContent = this.title;
+
         const paragraph = document.createElement("p");
         paragraph.textContent = this.text;
         section.append(heading, paragraph);
@@ -126,16 +134,6 @@ class InformationSection extends WebsiteSection {
         return;
     }
 
-    const response = await fetch(
-    "https://formspree.io/f/mpppnejq",
-    {
-        method: "POST",
-        body: new FormData(storyForm),
-        headers: {
-            "Accept": "application/json"
-        }
-    }
-);
 
     // Arrays/Data Handling: navigation, evidence, and team data are arrays.
     const links = [
@@ -184,7 +182,9 @@ class InformationSection extends WebsiteSection {
         link.href = "#" + id;
         link.textContent = label;
         nav.appendChild(link);
+
     });
+
     header.appendChild(nav);
     app.appendChild(header);
 
@@ -194,13 +194,17 @@ class InformationSection extends WebsiteSection {
     const hero = document.createElement("section");
     hero.id = "home";
     hero.className = "hero";
+
     const heroTag = document.createElement("p");
     heroTag.className = "eyebrow";
     heroTag.textContent = "PUBLIC ACCOUNTABILITY";
+
     const heroTitle = document.createElement("h1");
     heroTitle.textContent = "Understand. Speak Up. Stand Against Corruption.";
+
     const heroText = document.createElement("p");
     heroText.textContent = "An educational website about Republic Act No. 3019 and the importance of integrity in public service.";
+
     const heroButton = document.createElement("a");
     heroButton.className = "button";
     heroButton.href = "#ra3019";
@@ -224,121 +228,224 @@ class InformationSection extends WebsiteSection {
     about.render().id = "about";
     understand.render().id = "understand";
     law.render().id = "ra3019";
+
     // Append rendered sections and then set IDs reliably.
     const aboutEl = about.render();
     aboutEl.id = "about";
+
     const understandEl = understand.render();
-    understandEl.id = "understand";
+        understandEl.id = "understand";
+
     const lawEl = law.render();
-    lawEl.id = "ra3019";
-    main.append(aboutEl, understandEl, lawEl);
+        lawEl.id = "ra3019";
+        main.append(aboutEl, understandEl, lawEl);
 
     const evidenceSection = document.createElement("section");
-    evidenceSection.id = "evidence";
-    evidenceSection.className = "content-section";
+        evidenceSection.id = "evidence";
+        evidenceSection.className = "content-section";
+
     const evidenceTitle = document.createElement("h2");
-    evidenceTitle.textContent = "Evidence and Learning Resources";
+        evidenceTitle.textContent = "Evidence and Learning Resources";
+
     const evidenceIntro = document.createElement("p");
-    evidenceIntro.textContent = "Add your class-approved screenshots or project evidence to the images folder. Replace the placeholder descriptions with accurate captions.";
+        evidenceIntro.textContent = "Add your class-approved screenshots or project evidence to the images folder. Replace the placeholder descriptions with accurate captions.";
+
     const evidenceGrid = document.createElement("div");
-    evidenceGrid.className = "evidence-grid";
+        evidenceGrid.className = "evidence-grid";
 
     const evidenceItems = [
-        ["images/Evidence1.png"],
-        ["images/Evidence2.png"],
-        ["images/Evidence3.png"],
-        ["images/Evidence4.png"],
-        ["images/Evidence5.png"],
-        ["images/Evidence6.png"]
+        ["images/Evidence1.png", "Evidence 1: Add a relevant source or screenshot."],
+        ["images/Evidence2.png", "Evidence 2: Add a relevant source or screenshot."],
+        ["images/Evidence3.png", "Evidence 3: Add a relevant source or screenshot."],
+        ["images/Evidence4.png", "Evidence 4: Add a relevant source or screenshot."],
+        ["images/Evidence5.png", "Evidence 5: Add a relevant source or screenshot."],
+        ["images/Evidence6.png", "Evidence 6: Add a relevant source or screenshot."]
     ];
 
     evidenceItems.forEach(([src, captionText]) => {
         const figure = document.createElement("figure");
-        figure.className = "evidence-card";
+            figure.className = "evidence-card";
+
         const image = document.createElement("img");
-        image.src = src;
-        image.alt = captionText;
-        image.onerror = () => {
-            image.style.display = "none";
-            const placeholder = document.createElement("div");
+            image.src = src;
+            image.alt = captionText;
+            image.onerror = () => {
+                image.style.display = "none";
+
+        const placeholder = document.createElement("div");
             placeholder.className = "evidence-placeholder";
             placeholder.textContent = "Add image";
             figure.prepend(placeholder);
+
         };
+
         const caption = document.createElement("figcaption");
-        caption.textContent = captionText;
-        figure.append(image, caption);
-        evidenceGrid.appendChild(figure);
+            caption.textContent = captionText;
+            figure.append(image, caption);
+            evidenceGrid.appendChild(figure);
+
     });
 
     evidenceSection.append(evidenceTitle, evidenceIntro, evidenceGrid);
     main.appendChild(evidenceSection);
 
+    //Facts & Awareness Section
+
+    const factsSection = document.createElement("section");
+    factsSection.id = "facts";
+    factsSection.className = "scroll-fade";
+
+    const factsEyebrow = document.createElement("p");
+    factsEyebrow.className = "eyebrow";
+    factsEyebrow.textContent = "Facts & awareness";
+
+    const factsTitle = document.createElement("h2");
+    factsTitle.className = "section-title";
+    factsTitle.append("Read these numbers ");
+    const twice = document.createElement("span");
+    twice.className = "corruption-text";
+    twice.textContent = "twice";
+    factsTitle.append(twice, ".");
+
+    const factsIntro = document.createElement("p");
+    factsIntro.className = "section-content";
+    factsIntro.textContent = "Real figures from the 2025 flood control scandal and the latest corruption ranking.";
+
+    const factsList = document.createElement("div");
+    factsList.className = "facts-list";
+
+// [big number, title, explanation, source]
+    const facts = [
+        ["70%",
+        "of flood control money may have been stolen",
+        "The Finance Secretary told the Senate in 2025 that up to 70% of funds for flood control projects were lost to corruption.",
+        "Senate hearing, Sept 2025, as reported by The Star and SCMP"],
+        ["₱118.5B",
+        "lost in a single year",
+        "Officials estimated that ₱42.3 billion to ₱118.5 billion was lost every year from 2023 to 2025. That is up to US$2 billion in just two years.",
+        "Finance Secretary Ralph Recto, Senate budget hearing"],
+        ["₱545B",
+        "program, plagued by \"ghost projects\"",
+        "The flood control program exposed in 2025 was worth more than ₱545 billion. Investigators looked into projects that were paid for but allegedly never built.",
+        "2025 State of the Nation Address; Egypt Independent / AP"],
+        ["120th",
+        "out of 182 countries",
+        "In the 2025 Corruption Perceptions Index the Philippines scored 32 out of 100. That is its worst result since the current scoring began in 2012.",
+        "Transparency International, CPI 2025"],
+        ["2 of 11",
+        "Southeast Asian countries did worse",
+        "Only Cambodia and Myanmar ranked lower than the Philippines in the region. The global average score was 42, and ours was 32.",
+        "Transparency International, CPI 2025; GMA News"],
+        ["0",
+        "new flood control projects in 2026",
+        "After the scandal, the government froze flood control spending. Meanwhile, Filipinos still face waist-high floods every typhoon season.",
+        "The Star, Dec 2025; Gulf News"]
+    ];
+
+    facts.forEach(([stat, title, text, source]) => {
+        const item = document.createElement("div");
+        item.className = "fact";
+
+        const statEl = document.createElement("p");
+        statEl.className = "fact-stat";
+        statEl.textContent = stat;
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "fact-title";
+        titleEl.textContent = title;
+
+        const body = document.createElement("p");
+        body.textContent = text;
+
+        const src = document.createElement("p");
+        src.className = "story-source";
+        src.textContent = "Source: " + source;
+
+    item.append(statEl, titleEl, body, src);
+    factsList.appendChild(item);
+    });
+
+    factsSection.append(factsEyebrow, factsTitle, factsIntro, factsList);
+    main.appendChild(factsSection);
+
     const teamSection = document.createElement("section");
-    teamSection.id = "meet";
-    teamSection.className = "content-section";
+        teamSection.id = "meet";
+        teamSection.className = "content-section";
+
     const teamTitle = document.createElement("h2");
-    teamTitle.textContent = "Meet Our Team";
+        teamTitle.textContent = "Meet Our Team";
+
     const teamIntro = document.createElement("p");
-    teamIntro.textContent = "The students behind this awareness project.";
+        teamIntro.textContent = "The students behind this awareness project.";
+
     const teamGrid = document.createElement("div");
-    teamGrid.className = "team-grid";
-    team.forEach(member => teamGrid.appendChild(member.renderCard()));
-    teamSection.append(teamTitle, teamIntro, teamGrid);
-    main.appendChild(teamSection);
+        teamGrid.className = "team-grid";
+        team.forEach(member => teamGrid.appendChild(member.renderCard()));
+        teamSection.append(teamTitle, teamIntro, teamGrid);
+        main.appendChild(teamSection);
 
     const contactSection = document.createElement("section");
-    contactSection.id = "contact";
-    contactSection.className = "content-section";
+        contactSection.id = "contact";
+        contactSection.className = "content-section";
+
     const contactTitle = document.createElement("h2");
-    contactTitle.textContent = "Contact Us";
+        contactTitle.textContent = "Contact Us";
+
     const contactIntro = document.createElement("p");
-    contactIntro.textContent = "Send a message or comment about this educational project.";
+        contactIntro.textContent = "Send a message or comment about this educational project.";
+
     const form = document.createElement("form");
-    form.id = "contactForm";
+        form.id = "contactForm";
 
     function addLabelInput(labelText, id, type) {
         const label = document.createElement("label");
-        label.htmlFor = id;
-        label.textContent = labelText;
+            label.htmlFor = id;
+            label.textContent = labelText;
+
         const input = document.createElement("input");
-        input.id = id;
-        input.name = id;
-        input.type = type;
+            input.id = id;
+            input.name = id;
+            input.type = type;
+
         if (type === "email") input.required = true;
-        label.appendChild(input);
-        form.appendChild(label);
-        return input;
+            label.appendChild(input);
+            form.appendChild(label);
+            return input;
     }
 
     const nameInput = addLabelInput("Name", "cName", "text");
+
     const emailInput = addLabelInput("Email", "cEmail", "email");
+
     const anonymousLabel = document.createElement("label");
-    anonymousLabel.className = "checkbox-label";
+        anonymousLabel.className = "checkbox-label";
+
     const anonymousInput = document.createElement("input");
-    anonymousInput.type = "checkbox";
-    anonymousInput.id = "cAnon";
-    anonymousLabel.append(anonymousInput, document.createTextNode(" Send anonymously"));
-    form.appendChild(anonymousLabel);
+        anonymousInput.type = "checkbox";
+        anonymousInput.id = "cAnon";
+        anonymousLabel.append(anonymousInput, document.createTextNode(" Send anonymously"));
+        form.appendChild(anonymousLabel);
 
     const messageLabel = document.createElement("label");
-    messageLabel.htmlFor = "cMsg";
-    messageLabel.textContent = "Message";
+        messageLabel.htmlFor = "cMsg";
+        messageLabel.textContent = "Message";
+
     const messageInput = document.createElement("textarea");
-    messageInput.id = "cMsg";
-    messageInput.rows = 5;
-    messageInput.required = true;
-    messageLabel.appendChild(messageInput);
-    form.appendChild(messageLabel);
+        messageInput.id = "cMsg";
+        messageInput.rows = 5;
+        messageInput.required = true;
+        messageLabel.appendChild(messageInput);
+        form.appendChild(messageLabel);
 
     const submit = document.createElement("button");
-    submit.type = "submit";
-    submit.className = "button";
-    submit.textContent = "Send Message";
+        submit.type = "submit";
+        submit.className = "button";
+        submit.textContent = "Send Message";
+
     const status = document.createElement("p");
-    status.id = "cStatus";
-    status.setAttribute("role", "status");
-    form.append(submit, status);
+        status.id = "cStatus";
+        status.setAttribute("role", "status");
+        form.append(submit, status);
 
     anonymousInput.addEventListener("change", () => {
         nameInput.disabled = anonymousInput.checked;
@@ -347,7 +454,7 @@ class InformationSection extends WebsiteSection {
     });
 
     //Exception Handling 
-    form.addEventListener("submit", function(event) {
+    form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     status.className = "message-status";
@@ -365,10 +472,20 @@ class InformationSection extends WebsiteSection {
             throw new Error("Please enter a message.");
         }
 
+        const response = await fetch("https://formspree.io/f/mpppnejq", {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+        });
+
+         if (!response.ok) throw new Error("Could not send. Please try again.");
+
+
         status.textContent = "Thank you! Your message is ready.";
-        status.classList.add("success");
+        status.classList.add("Success!!");
 
         form.reset();
+         nameInput.disabled = false;
 
     } catch (error) {
         status.textContent = error.message;
